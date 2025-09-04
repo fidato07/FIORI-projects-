@@ -1,0 +1,1020 @@
+<mvc:View
+    controllerName="com.zmmr.update_driver.controller.Main"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:m="sap.m"
+    xmlns:ndc="sap.ndc"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    height="100%"
+>
+    <App>
+        <pages>
+            <Page
+                title="Driver Update"
+                showHeader="false"
+            >
+                <IconTabHeader
+                    mode="Inline"
+                    selectedKey="{mMainModel>/Key/InvType}"
+                    select="onTabIcon"
+                >
+                    <items>
+                        <IconTabFilter
+                            key="Invoiceout"
+                            text="Invoice out"
+                        />
+                        <IconTabFilter
+                            key="InvoiceIn"
+                            text="Invoice In"
+                        />
+                    </items>
+                </IconTabHeader>
+                <m:Panel visible="{=${mMainModel>/Key/InvType}==='Invoiceout'}">
+                    <HBox visible="{mMainModel>/Visible/Update}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="Driver ID"
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idDriverID"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <m:Input
+                                value="{mMainModel>/input/DriverID}"
+                                id="idDriverID"
+                                class="sapUiSmallMarginBegin"
+                                liveChange="lvDriverID"
+                                required="true"
+                                width="20rem"
+                                change="onDriverID"
+                                type="Text"
+                                showSuggestion="true"
+                                suggestionItems="{mMainModel>/DD/Driver}"
+                                selectedKey="{mMainModel>/Key/DriverID}"
+                                valueState="{mMainModel>/ValueState/DriverID}"
+                            >
+                                <suggestionItems>
+                                    <core:ListItem
+                                        key="{mMainModel>DdKey}"
+                                        text="{mMainModel>DdValue}"
+                                    />
+                                </suggestionItems>
+                            </m:Input>
+                        </HBox>
+                    </HBox>
+                    <HBox visible="{mMainModel>/Visible/Update}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="Billing Doc."
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idBillDoc"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <HBox
+                                width="100%"
+                                alignItems="Start"
+                            >
+                                <m:Input
+                                    value="{mMainModel>/input/BillDocList}"
+                                    change="onChangeInvoice"
+                                    enabled="{=${mMainModel>/Key/DriverID}!==''}"
+                                    id="idBillDoc"
+                                    class="sapUiSmallMarginBegin"
+                                    width="17.8rem"
+                                    valueState="{mMainModel>/ValueState/BilDoc}"
+                                    maxLength="10"
+                                />
+                                <ndc:BarcodeScannerButton
+                                    dependents="idBillDoc"
+                                    id="sampleBarcodeScannerButtonZebraOne"
+                                    scanSuccess="onScanInvoice"
+                                    inputLiveUpdate="onScanLiveUpdate"
+                                    dialogTitle="Billing Document"
+                                    keepCameraScan="{/keepCameraScanOne}"
+                                    class="sampleBarcodeScannerButtonWithZebraEB sapUiNoMarginBegin"
+                                />
+                                <!--class="sampleBarcodeScannerButtonWithZebraEB sapUiSmallMarginBegin"-->
+                            </HBox>
+                        </HBox>
+                    </HBox>
+                    <HBox visible="{mMainModel>/Visible/Update}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="Delivery Order."
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idBillDoc"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <m:Input
+                                value="{mMainModel>/input/DeliveryOrder}"
+                                id="idoDeliveryOrder"
+                                class="sapUiSmallMarginBegin"
+                                width="17.8rem"
+                                change="onChangeInvoice"
+								enabled="{=${mMainModel>/Key/DriverID}!==''}"
+                                type="Text"
+                                required="true"
+                                valueState="{mMainModel>/ValueState/DeliveryOrder}"
+                            />
+                        </HBox>
+                    </HBox>
+                    <HBox visible="{=${mMainModel>/Visible/Update}===false}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="New Driver ID"
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idChNewDriverID"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <m:Input
+                                value="{mMainModel>/input/ChNewDriverID}"
+                                id="idChNewDriverID"
+                                class="sapUiSmallMarginBegin"
+                                liveChange="lvChDriverID"
+                                width="20rem"
+                                change="onChDriverID"
+                                type="Text"
+                                showSuggestion="true"
+                                suggestionItems="{mMainModel>/DD/Driver}"
+                                selectedKey="{mMainModel>/Key/ChDriverID}"
+                                valueState="{mMainModel>/ValueState/ChDriverID}"
+                                required="true"
+                            >
+                                <suggestionItems>
+                                    <core:ListItem
+                                        key="{mMainModel>DdKey}"
+                                        text="{mMainModel>DdValue}"
+                                    />
+                                </suggestionItems>
+                            </m:Input>
+                        </HBox>
+                    </HBox>
+                    <HBox visible="{=${mMainModel>/Visible/Update}===false}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="Billing Doc."
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idChBillDoc"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <HBox
+                                width="100%"
+                                alignItems="Start"
+                            >
+                                <m:Input
+                                    value="{mMainModel>/input/ChBillDocList}"
+                                    change="onChangeInvoiceChange"
+                                    enabled="{=${mMainModel>/Key/ChDriverID}!==''}"
+                                    id="idChBillDoc"
+                                    class="sapUiSmallMarginBegin"
+                                    width="17.8rem"
+                                    valueState="{mMainModel>/ValueState/BilDoc}"
+                                    maxLength="10"
+                                />
+								<!-- required="true" -->
+                                <ndc:BarcodeScannerButton
+                                    dependents="idChBillDoc"
+                                    scanSuccess="onScanInvoiceChange"
+                                    inputLiveUpdate="onScanLiveUpdate"
+                                    dialogTitle="Billing Document"
+                                    keepCameraScan="{/keepCameraScanOne}"
+                                    class="sampleBarcodeScannerButtonWithZebraEB sapUiNoMarginBegin"
+                                />
+                                <!--class="sampleBarcodeScannerButtonWithZebraEB sapUiSmallMarginBegin"-->
+                            </HBox>
+                        </HBox>
+                    </HBox>
+                    <!-- Delivery Order field -->
+                    <HBox visible="{=${mMainModel>/Visible/Update}===false}">
+                        <VBox width="20%">
+                            <m:Label
+                                text="Delivery Order"
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="idChDelOrder"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <HBox
+                                width="100%"
+                                alignItems="Start"
+                            >
+                                <m:Input
+                                    value="{mMainModel>/input/DeliveryOrder}"
+                                    change="onChangeInvoiceChange"
+                                    enabled="{=${mMainModel>/Key/ChDriverID}!==''}"
+                                    id="idChDelOrder"
+                                    class="sapUiSmallMarginBegin"
+                                    width="17.8rem"
+                                    valueState="{mMainModel>/ValueState/DelOrder}"
+                                    maxLength="10"
+                                />
+                            </HBox>
+                        </HBox>
+                    </HBox>
+					 <!-- required="true" -->
+                    <!--<HBox visible="{=${mMainModel>/Visible/Update}===false}">-->
+                    <!--	<VBox width="20%">-->
+                    <!--		<m:Label text="Old Driver ID" class="sapUiTinyMarginTop sapUiNoMarginBottom" width="100%" labelFor="idChOldDriverID"/>-->
+                    <!--	</VBox>-->
+                    <!--	<HBox width="80%">-->
+                    <!--		<m:Input value="{mMainModel>/input/ChOldDriverID}" id="idChOldDriverID" class="sapUiSmallMarginBegin" liveChange="lvDriverID" width="20rem"-->
+                    <!--			 editable="false" type="Text" showSuggestion="false"></m:Input>-->
+                    <!--<Button text="Get assigned" enabled="{= ${mMainModel>/input/DriverID} !== '' }" visible="{= ${mMainModel>/input/DriverID} !== '' }"-->
+                    <!--	press="onGetAssginedPress"></Button>-->
+                    <!--	</HBox>-->
+                    <!--</HBox>-->
+                    <HBox>
+                        <VBox width="20%">
+                            <m:Label
+                                text=""
+                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                width="100%"
+                                labelFor="multipleBilDoc"
+                            />
+                        </VBox>
+                        <HBox width="80%">
+                            <VBox width="9.4rem" />
+                            <Button
+                                text="Update Driver"
+                                type="Default"
+                                press="onChangeDriver"
+                                visible="{mMainModel>/Visible/Update}"
+                                class="sapUiSmallMarginBegin"
+                            />
+                            <Button
+                                text="Assign Driver"
+                                type="Default"
+                                press="onUpdateDriverView"
+                                visible="{=${mMainModel>/Visible/Update}===false}"
+                                class="sapUiSmallMarginBegin"
+                            />
+                            <Button
+                                text="Reset"
+                                type="Reject"
+                                press="clearData"
+                                class="sapUiSmallMarginBegin"
+                            />
+                        </HBox>
+                    </HBox>
+                </m:Panel>
+                <Panel visible="{=${mMainModel>/Key/InvType}==='Invoiceout'}">
+                    <OverflowToolbar visible="false">
+                        <ToolbarSpacer />
+                        <Button
+                            tooltip="Export"
+                            icon="sap-icon://excel-attachment"
+                            press="onExport"
+                            visible="true"
+                        />
+                        <Button
+                            tooltip="sort"
+                            icon="sap-icon://sort"
+                            press="onSort"
+                            visible="true"
+                        />
+                        <Input
+                            width="15%"
+                            visible="true"
+                            liveChange="onSearchTable"
+                            id="hideableInput"
+                        />
+                        <Button
+                            icon="sap-icon://search"
+                            press="onToggleInput"
+                            visible="false"
+                        />
+                    </OverflowToolbar>
+                    <ScrollContainer
+                        height="30rem"
+                        id="ScrollActivity"
+                        horizontal='true'
+                        vertical='true'
+                        width="100%"
+                        focusable="true"
+                    >
+                        <Table
+                            id="PO_GR"
+                            busy="false"
+                            alternateRowColors="true"
+                            noDataText=""
+                            width="100%"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            growingThreshold="10"
+                            items="{ path:'mMainModel>/Table/BillingDocDet'}"
+                        >
+                            <headerToolbar />
+                            <columns>
+                                <Column
+                                    hAlign="Center"
+                                    width="3em"
+                                    visible="{mMainModel>/Visible/DeleteIcon}"
+                                >
+                                    <Label
+                                        text=""
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="6.5em"
+                                >
+                                    <Label
+                                        text="Delivery Order"
+                                        design="Bold"
+                                        wrapping="true"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="6.5em"
+                                >
+                                    <Label
+                                        text="Billing Doc"
+                                        design="Bold"
+                                        wrapping="true"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Customer Code"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Customer Name"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Route Code"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Route Code Name"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{mMainModel>/Visible/Update}"
+                                >
+                                    <Label
+                                        text="Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{=${mMainModel>/Visible/Update}===false}"
+                                >
+                                    <Label
+                                        text="Old Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{=${mMainModel>/Visible/Update}===false}"
+                                >
+                                    <Label
+                                        text="New Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Order Num"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Vehicle Num"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Invoice Value"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Assign Date"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="10em"
+                                >
+                                    <!-- <Label -->
+                                    <!-- text="Remarks" -->
+                                    <!-- wrapping="true" -->
+                                    <!-- design="Bold" -->
+                                    <!-- /> -->
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <customData>
+                                        <core:CustomData
+                                            key="mydata"
+                                            value="{mMainModel>GrandToalFlag}"
+                                            writeToDom="true"
+                                        />
+                                    </customData>
+                                    <cells>
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            press="onDeleteRow"
+                                        />
+                                        <Text text="{mMainModel>Dvbeln}" />
+                                        <Text text="{mMainModel>Vbeln}" />
+                                        <Text text="{mMainModel>Kunag}" />
+                                        <Text text="{mMainModel>KunagText}" />
+                                        <Text text="{mMainModel>Zdelvarea}" />
+                                        <Text text="{mMainModel>Zdeldesc}" />
+                                        <Text text="{mMainModel>Zdriverid}" />
+                                        <Text
+                                            text="{mMainModel>Zolddriverid}"
+                                        />
+                                        <Text text="{mMainModel>Zdriverid}" />
+                                        <Text text="{mMainModel>Ordernum}" />
+                                        <Text text="{mMainModel>Ktext}" />
+                                        <Text text="{mMainModel>Netwr}" />
+                                        <Text text="{mMainModel>Mapdate}" />
+                                        <!-- <ComboBox -->
+                                        <!-- items="{mMainModel>InvoiceStatusDD}" -->
+                                        <!-- value="{mMainModel>InvoiceStatus}" -->
+                                        <!-- selectedKey="{mMainModel>InvoiceStatus}" -->
+                                        <!-- > -->
+                                        <!-- <core:Item -->
+                                        <!-- key="{mMainModel>DdValue}" -->
+                                        <!-- text="{mMainModel>DdValue}" -->
+                                        <!-- /> -->
+                                        <!-- </ComboBox> -->
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </Panel>
+                <m:Panel visible="{=${mMainModel>/Key/InvType}==='InvoiceIn'}">
+                    <VBox>
+                        <f:SimpleForm
+                            id="BasicDetails"
+                            editable="false"
+                            columnsM="2"
+                            columnsL="3"
+                            columnsXL="4"
+                        >
+                            <f:content>
+                                <core:Title text="" />
+                                <VBox>
+                                    <HBox>
+                                        <VBox width="20%">
+                                            <m:Label
+                                                text="Driver ID"
+                                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                                width="100%"
+                                                labelFor="InidDriverID"
+                                            />
+                                        </VBox>
+                                        <HBox width="80%">
+                                            <m:Input
+                                                value="{mMainModel>/input/DriverID}"
+                                                id="InidDriverID"
+                                                class="sapUiSmallMarginBegin"
+                                                liveChange="lvDriverID"
+                                                width="100%"
+                                                change="InonDriverID"
+                                                type="Text"
+                                                showSuggestion="true"
+                                                suggestionItems="{mMainModel>/DD/Driver}"
+                                                selectedKey="{mMainModel>/Key/DriverID}"
+                                                valueState="{mMainModel>/ValueState/DriverID}"
+                                            >
+                                                <suggestionItems>
+                                                    <core:ListItem
+                                                        key="{mMainModel>DdKey}"
+                                                        text="{mMainModel>DdValue}"
+                                                    />
+                                                </suggestionItems>
+                                            </m:Input>
+                                        </HBox>
+                                    </HBox>
+
+                                    <HBox>
+                                        <VBox width="20%">
+                                            <m:Label
+                                                text="Billing Doc."
+                                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                                width="100%"
+                                                labelFor="InidBillDoc"
+                                            />
+                                        </VBox>
+                                        <HBox width="80%">
+                                            <HBox
+                                                width="100%"
+                                                alignItems="Start"
+                                            >
+                                                <!--<m:Input value="{mMainModel>/input/BillDocList}" change="onChangeInvoice" id="idBillDoc" class="sapUiSmallMarginBegin" width="90%"-->
+                                                <!--	valueState="{mMainModel>/ValueState/BilDoc}" maxLength="10"></m:Input>-->
+                                                <MultiInput
+                                                    tokenUpdate="onBilldocInput"
+                                                    change="onBilldocInput"
+                                                    id="InidBillDoc"
+                                                    value="{mMainModel>/input/BillDocList}"
+                                                    showSuggestion="false"
+                                                    maxLength="10"
+                                                    class="sapUiSmallMarginBegin"
+                                                    width="90%"
+                                                    showValueHelp="false"
+                                                />
+                                                <ndc:BarcodeScannerButton
+                                                    dependents="InidBillDoc"
+                                                    id="InsampleBarcodeScannerButtonZebraOne"
+                                                    scanSuccess="InonScanInvoice"
+                                                    inputLiveUpdate="onScanLiveUpdate"
+                                                    dialogTitle="Billing Document"
+                                                    keepCameraScan="{/keepCameraScanOne}"
+                                                    class="sampleBarcodeScannerButtonWithZebraEB sapUiNoMarginBegin"
+                                                />
+                                                <!--class="sampleBarcodeScannerButtonWithZebraEB sapUiSmallMarginBegin"-->
+                                            </HBox>
+                                        </HBox>
+                                    </HBox>
+                                    <HBox
+                                        visible="{mMainModel>/Visible/Update}"
+                                    >
+                                        <VBox width="20%">
+                                            <m:Label
+                                                text="Delivery Order."
+                                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                                width="100%"
+                                                labelFor="idBillDoc"
+                                            />
+                                        </VBox>
+                                        <HBox width="80%">
+                                            <m:Input
+                                                value="{mMainModel>/input/DeliveryOrder}"
+                                                id="idDeliveryOrder"
+                                                class="sapUiSmallMarginBegin"
+                                                width="12rem"
+                                                change="onBilldocInput"
+                                                type="Text"
+                                                required="true"
+                                                valueState="{mMainModel>/ValueState/DeliveryOrder}"
+                                            />
+                                        </HBox>
+                                    </HBox>
+                                </VBox>
+                                <core:Title text="" />
+                                <VBox>
+                                    <HBox>
+                                        <VBox width="20%">
+                                            <m:Label
+                                                text="Site"
+                                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                                width="100%"
+                                                labelFor="InidSite"
+                                            />
+                                        </VBox>
+                                        <HBox width="80%">
+                                            <!--<m:Input value="{mMainModel>/input/Site}" id="idSite" class="sapUiSmallMarginBegin" liveChange="lvSite" width="100%"-->
+                                            <!--	change="onSite" type="Text" showSuggestion="true" suggestionItems="{mMainModel>/DD/Site}" selectedKey="{mMainModel>/Key/Site}"-->
+                                            <!--	valueState="{mMainModel>/ValueState/Site}">-->
+                                            <!--	<suggestionItems>-->
+                                            <!--		<core:ListItem key="{mMainModel>DdKey}" text="{mMainModel>DdValue}"/>-->
+                                            <!--	</suggestionItems>-->
+                                            <!--</m:Input>-->
+                                            <MultiComboBox
+                                                value="{mMainModel>/input/Site}"
+                                                class="sapUiSmallMarginBegin"
+                                                selectionChange="onSelectSite"
+                                                selectionFinish="handleSelectionFinish"
+                                                items="{mMainModel>/DD/Site}"
+                                                width="85%"
+                                                selectedKeys="{mMainModel>/Key/Site}"
+                                            >
+                                                <core:Item
+                                                    key="{mMainModel>DdKey}"
+                                                    text="{mMainModel>DdValue}"
+                                                />
+                                            </MultiComboBox>
+                                        </HBox>
+                                    </HBox>
+                                    <HBox>
+                                        <VBox width="20%">
+                                            <m:Label
+                                                text="Created On"
+                                                class="sapUiTinyMarginTop sapUiNoMarginBottom"
+                                                width="100%"
+                                                labelFor="InidCreateOn"
+                                            />
+                                        </VBox>
+                                        <HBox width="80%">
+                                            <m:DatePicker
+                                                class="sapUiSmallMarginBegin"
+                                                width="85%"
+                                                id="InidCreateOn"
+                                                value="{mMainModel>/input/CreateOn}"
+                                            />
+                                        </HBox>
+                                    </HBox>
+
+                                    <HBox width="100%">
+                                        <VBox width="20%">
+                                            <Label text="" />
+                                        </VBox>
+                                        <VBox width="80%">
+                                            <HBox
+                                                width="100%"
+                                                alignItems="End"
+                                                alignContent="End"
+                                            >
+                                                <VBox width="35%">
+                                                    <Button
+                                                        icon="sap-icon://search"
+                                                        type="Emphasized"
+                                                        width="100%"
+                                                        text="Search"
+                                                        press="onSearch"
+                                                    />
+                                                    <!-- enabled="{=${mMainModel>/Key/DriverID}!=='' || ${mMainModel>/Visible/searchBut} || ${mMainModel>/Key/BillDocList}.length > 0 || ${mMainModel>/input/CreateOn}!==''}" -->
+                                                </VBox>
+                                                <VBox width="35%">
+                                                    <Button
+                                                        icon="sap-icon://sys-cancel"
+                                                        type="Reject"
+                                                        width="100%"
+                                                        text="Clear"
+                                                        press="clearData"
+                                                    />
+                                                </VBox>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </f:content>
+                        </f:SimpleForm>
+                    </VBox>
+                </m:Panel>
+                <Panel visible="{=${mMainModel>/Key/InvType}==='InvoiceIn'}">
+                    <OverflowToolbar visible="false">
+                        <ToolbarSpacer />
+                        <Button
+                            tooltip="Export"
+                            icon="sap-icon://excel-attachment"
+                            press="onExport"
+                            visible="true"
+                        />
+                        <Button
+                            tooltip="sort"
+                            icon="sap-icon://sort"
+                            press="onSort"
+                            visible="true"
+                        />
+                        <Input
+                            width="15%"
+                            visible="true"
+                            liveChange="onSearchTable"
+                            id="InhideableInput"
+                        />
+                        <Button
+                            icon="sap-icon://search"
+                            press="onToggleInput"
+                            visible="false"
+                        />
+                    </OverflowToolbar>
+                    <ScrollContainer
+                        height="30rem"
+                        id="InScrollActivity"
+                        horizontal='true'
+                        vertical='true'
+                        width="100%"
+                        focusable="true"
+                    >
+                        <Table
+                            id="InPO_GR"
+                            mode="MultiSelect"
+                            busy="false"
+                            alternateRowColors="true"
+                            noDataText=""
+                            width="100%"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            growingThreshold="10"
+                            items="{ path:'mMainModel>/Table/BillingDocDet'}"
+                        >
+                            <headerToolbar />
+                            <columns>
+                                <!-- <Column hAlign="Center" width="6.5em">
+									<Label text="" design="Bold" wrapping="true"/>
+								</Column > -->
+                                <Column
+                                    hAlign="Center"
+                                    width="6.5em"
+                                >
+                                    <Label
+                                        text="Delivery Order"
+                                        design="Bold"
+                                        wrapping="true"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="6.5em"
+                                >
+                                    <Label
+                                        text="Billing Doc"
+                                        design="Bold"
+                                        wrapping="true"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Customer Code"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Customer Name"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Route Code"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Route Code Name"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{mMainModel>/Visible/Update}"
+                                >
+                                    <Label
+                                        text="Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{=${mMainModel>/Visible/Update}===false}"
+                                >
+                                    <Label
+                                        text="Old Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                    visible="{=${mMainModel>/Visible/Update}===false}"
+                                >
+                                    <Label
+                                        text="New Driver id"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Order Num"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Vehicle Num"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Invoice Value"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Assign Date"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="10em"
+                                >
+                                    <Label
+                                        text="Invoice Remark"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="7em"
+                                >
+                                    <Label
+                                        text="Return Date"
+                                        wrapping="true"
+                                        design="Bold"
+                                    />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <customData>
+                                        <core:CustomData
+                                            key="mydata"
+                                            value="{mMainModel>GrandToalFlag}"
+                                            writeToDom="true"
+                                        />
+                                    </customData>
+                                    <cells>
+                                        <!-- <CheckBox selected="{mMainModel>Selected}" select="onSelectRow"></CheckBox> -->
+                                        <Text text="{mMainModel>Dvbeln}" />
+                                        <Text text="{mMainModel>Vbeln}" />
+                                        <Text text="{mMainModel>Kunag}" />
+                                        <Text text="{mMainModel>KunagText}" />
+                                        <Text text="{mMainModel>Zdelvarea}" />
+                                        <Text text="{mMainModel>Zdeldesc}" />
+                                        <Text text="{mMainModel>Zdriverid}" />
+                                        <Text
+                                            text="{mMainModel>Zolddriverid}"
+                                        />
+                                        <Text text="{mMainModel>Zdriverid}" />
+                                        <Text text="{mMainModel>Ordernum}" />
+                                        <Text text="{mMainModel>Ktext}" />
+                                        <Text text="{mMainModel>Netwr}" />
+                                        <Text text="{mMainModel>Mapdate}" />
+                                        <!--<m:Input value="{mMainModel>InvoiceStatus}" class="sapUiSmallMarginBegin" width="8.5em" enabled="{mMainModel>enabled}"-->
+                                        <!--	change="onInvoiceStatusChange" type="Text" showSuggestion="true" suggestionItems="{mMainModel>InvoiceStatusDD}"-->
+                                        <!--	selectedKey="{mMainModel>InvoiceStatus}">-->
+                                        <!--	<suggestionItems>-->
+                                        <!--		<core:ListItem key="{mMainModel>DdValue}" text="{mMainModel>DdValue}"/>-->
+                                        <!--	</suggestionItems>-->
+                                        <!--</m:Input>-->
+                                        <ComboBox
+                                            items="{mMainModel>InvoiceStatusDD}"
+                                            value="{mMainModel>InvoiceStatus}"
+                                            selectedKey="{mMainModel>InvoiceStatus}"
+                                        >
+                                            <core:Item
+                                                key="{mMainModel>DdValue}"
+                                                text="{mMainModel>DdValue}"
+                                            />
+                                        </ComboBox>
+                                        <DatePicker
+                                            value="{mMainModel>ReturnDate}"
+                                            displayFormat="dd-MM-yyyy"
+                                            valueFormat="yyyy-MM-dd"
+                                        />
+                                        <Text text="{mMainModel>ReturnDate}" />
+                                        <!--<Text text="{path :'mMainModel>ReturnDate', formatter:'com.zdm.action.utility.Formatter.ConvDateforComments'}"/>-->
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </Panel>
+                <m:footer>
+                    <m:OverflowToolbar>
+                        <ToolbarSpacer />
+                        <HBox
+                            visible="{=${mMainModel>/Key/InvType}==='InvoiceIn'}"
+                        >
+                            <Button
+                                text="Update Invoice"
+                                press="InonUpdateInvoice"
+                            />
+                        </HBox>
+                        <HBox
+                            visible="{=${mMainModel>/Key/InvType}==='Invoiceout'}"
+                        >
+                            <Button
+                                text="Process"
+                                class="sapUiSmallMarginBegin"
+                                type="Accept"
+                                enabled="{= ${mMainModel>/Enable/UpdateDriverBt} &amp;&amp; ${mMainModel>/input/DriverID} !== '' }"
+                                press="onUpdateDriver"
+                                visible="{mMainModel>/Visible/Update}"
+                            />
+                            <Button
+                                text="Update"
+                                class="sapUiSmallMarginBegin"
+                                type="Accept"
+                                enabled="{mMainModel>/Visible/DeleteIcon}"
+                                press="onChangeDriverPress"
+                                visible="{=${mMainModel>/Visible/Update}===false}"
+                            />
+                        </HBox>
+                    </m:OverflowToolbar>
+                </m:footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

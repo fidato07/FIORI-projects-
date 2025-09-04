@@ -1,0 +1,82 @@
+<mvc:View controllerName="com.zmmr.update_driver.controller.Action" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true" xmlns="sap.m" xmlns:m="sap.m" xmlns:ndc="sap.ndc" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" height="100%">
+	<App>
+		<pages>
+			<Page title="{='Request Number: '+ ${mMainModel>/initData/reqNO}}" >
+				<Panel height="80%">
+					<ScrollContainer height="100%" id="ScrollActivity" horizontal='true' vertical='true' width="100%" focusable="true">
+						<Table id="PO_GR"  busy="false" alternateRowColors="true" noDataText="" width="100%" growing="true" growingScrollToLoad="true"
+							growingThreshold="10" items="{ path:'mMainModel>/Table/RequestDetail'}">
+							<headerToolbar></headerToolbar>
+							<columns >
+								<Column hAlign="Center" width="6.5em">
+									<Label text="Billing Doc" design="Bold" wrapping="true"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Customer Code" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Customer Name" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Route Code" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Route Code Name" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em" visible="{mMainModel>/Visible/Update}">
+									<Label text="Driver id" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em" visible="{=${mMainModel>/Visible/Update}===false}">
+									<Label text="Old Driver id" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em" visible="{=${mMainModel>/Visible/Update}===false}">
+									<Label text="New Driver id" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Order Num" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Vehicle Num" wrapping="true" design="Bold"/>
+								</Column >
+								<Column hAlign="Center" width="7em">
+									<Label text="Invoice Value" wrapping="true" design="Bold"/>
+								</Column >
+							</columns>
+							<items>
+								<ColumnListItem >
+									<customData>
+										<core:CustomData key="mydata" value="{mMainModel>GrandToalFlag}" writeToDom="true"></core:CustomData>
+									</customData>
+									<cells>
+										<Text text="{mMainModel>Vbeln}"/>
+										<Text text="{mMainModel>Kunag}"/>
+										<Text text="{mMainModel>KunagText}"/>
+										<Text text="{mMainModel>Zdelvarea}"/>
+										<Text text="{mMainModel>Zdeldesc}"/>
+										<Text text="{mMainModel>Zdriverid}"/>
+										<Text text="{mMainModel>Zolddriverid}"/>
+										<Text text="{mMainModel>Zdriverid}"/>
+										<Text text="{mMainModel>Ordernum}"/>
+										<Text text="{mMainModel>Ktext}"/>
+										<Text text="{mMainModel>Netwr}"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</ScrollContainer>
+				</Panel>
+				<Panel headerText="Remark" width="100%">
+					<Input width="100%" value="{mMainModel>/input/Remark}"></Input>
+				</Panel>
+				<m:footer >
+					<m:OverflowToolbar >
+						<ToolbarSpacer/>
+						<Button text="Reject" type="Reject" press="onReject" enabled="{=${mMainModel>/input/Remark}!==''}" width="7rem"></Button>
+						<Button text="Approve" type="Accept" press="onAccept" enabled="{=${mMainModel>/input/Remark}!==''}" width="7rem"></Button>
+					</m:OverflowToolbar>
+				</m:footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
